@@ -1,0 +1,119 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>About Us - AdSense Checker</title>
+  <meta name="description" content="Learn about AdSense Checker — the reliable tool for checking Google AdSense eligibility and domain compliance.">
+  <meta name="keywords" content="about adsense checker, who made adsense checker, adsense eligibility tool info">
+  <meta name="robots" content="index, follow">
+
+  <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background:#f7f9fc; margin:0; padding-top:70px; color:#333; }
+
+    /* Header */
+    .main-header {
+      background: linear-gradient(135deg,#00205f,#0059ff);
+      color:white;
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:999;
+      box-shadow:0 2px 8px rgba(0,0,0,0.2);
+    }
+    .navbar-brand { font-size:1.5rem; font-weight:600; letter-spacing:0.5px; color:white !important; }
+    .navbar-toggler { border:none; outline:none; box-shadow:none; }
+    .navbar-nav .nav-link { color:white !important; font-weight:500; }
+    .navbar-nav .nav-link:hover { text-decoration:underline; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg,#00205f,#0059ff);
+      color:white;
+      padding:4rem 1rem;
+      text-align:center;
+    }
+    .hero h1 { font-size:2.5rem; font-weight:700; }
+    .hero p { max-width:700px; margin:1rem auto; opacity:0.9; }
+
+    /* Content */
+    .content { max-width:800px; margin:3rem auto; background:white; padding:2rem; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+    .content h2 { color:#00205f; font-weight:600; margin-bottom:1rem; }
+    .content p { color:#555; line-height:1.7; }
+
+    /* Footer */
+    footer { background: linear-gradient(135deg,#00205f,#0059ff); color:white; padding:2rem 1rem; text-align:center; }
+    footer a { color:#ffda6b; text-decoration:none; font-weight:500; }
+    footer a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg main-header">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand" href="/">AdSense Checker</a>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon bg-light rounded-1" style="width:22px; height:2px; display:inline-block; position:relative;">
+          <span style="content:''; position:absolute; top:-7px; left:0; width:22px; height:2px; background:white;"></span>
+          <span style="content:''; position:absolute; top:7px; left:0; width:22px; height:2px; background:white;"></span>
+        </span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu">
+        <ul class="navbar-nav text-center">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>About AdSense Checker</h1>
+    <p>We help website owners and developers instantly check if their domains are eligible for Google AdSense — free, fast, and accurate.</p>
+  </section>
+
+  <!-- Content Section -->
+  <section class="content">
+    <h2>Our Mission</h2>
+    <p>
+      AdSense Checker was built to simplify the process of verifying Google AdSense eligibility. We believe every creator and publisher deserves 
+      a reliable tool that helps them understand if their domain can participate in AdSense without hassle.
+    </p>
+
+    <h2>What We Do</h2>
+    <p>
+      Using smart algorithms and DNS/HTTP checks, AdSense Checker analyzes your domain in real-time and determines its AdSense readiness.
+      Whether you’re an aspiring blogger, business owner, or developer, our platform gives you a clear insight in seconds.
+    </p>
+
+    <h2>Why Choose Us</h2>
+    <ul>
+      <li>✅ Fast and accurate domain checks</li>
+      <li>🌐 Built with transparency and simplicity in mind</li>
+      <li>💡 Constantly improving with user feedback</li>
+    </ul>
+
+    <p>
+      We're proud to serve users globally and continuously refine our tool to deliver precise, reliable results that help you succeed online.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="mb-2">🌐 The most reliable AdSense ban checker — fast, accurate, and trusted by publishers worldwide.</p>
+    <div>
+      <a href="/">Home</a> | <a href="contact">Contact Us</a>
+    </div>
+    <hr class="my-3" style="border-color:rgba(255,255,255,0.3);">
+    <small>© 2025 AdSense Checker. All Rights Reserved.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

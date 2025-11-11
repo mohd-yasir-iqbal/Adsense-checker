@@ -1,0 +1,118 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ record.domain }} - AdSense Checker Result</title>
+  <meta name="description" content="AdSense eligibility check result for {{ record.domain }}.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f8faff;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .result-card {
+      max-width: 600px;
+      margin: 4rem auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      background: #fff;
+    }
+
+    .result-card h3 {
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-check-another {
+      display: inline-block;
+      background: linear-gradient(135deg, #007bff, #00a2ff);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-check-another:hover {
+      background: linear-gradient(135deg, #0069d9, #0096d6);
+      box-shadow: 0 4px 15px rgba(0, 105, 217, 0.3);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #6c757d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container text-center">
+    <h1 class="mb-4 fw-bold">AdSense Result for <span class="text-primary">{{ record.domain }}</span></h1>
+
+    <div class="result-card">
+      <!-- Status title with color -->
+      <h3 class="
+        {% if record.status == 'Eligible' %}text-success
+        {% elif record.status == 'Uncertain' %}text-warning
+        {% else %}text-danger{% endif %}">
+        {% if record.status == 'Eligible' %}✅{% elif record.status == 'Uncertain' %}⚠️{% else %}❌{% endif %}
+        {{ record.status }}
+      </h3>
+
+      <!-- Notes -->
+      <p class="text-muted mt-3">{{ record.notes }}</p>
+
+      <!-- Confidence -->
+      <p class="fw-semibold mt-3">
+        Confidence:
+        <span
+          {% if record.status == 'Eligible' %}class="text-success"
+          {% elif record.status == 'Uncertain' %}class="text-warning"
+          {% else %}class="text-danger"{% endif %}>
+          {{ record.confidence }}%
+        </span>
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="progress my-3">
+        <div
+          {% if record.status == 'Eligible' %}class="progress-bar bg-success"
+          {% elif record.status == 'Uncertain' %}class="progress-bar bg-warning"
+          {% else %}class="progress-bar bg-danger"{% endif %}
+          style="width: {{ record.confidence }}%;">
+        </div>
+      </div>
+
+      <!-- Button -->
+      <div class="mt-4">
+        <a href="/" class="btn-check-another">🔁 Check Another Domain</a>
+      </div>
+
+      <p class="text-muted small mt-4">
+        Checked on: {{ record.checked_at|date:"M d, Y H:i" }}
+      </p>
+    </div>
+  </div>
+
+  <footer class="mt-5">
+    <small>© 2025 AdSense Checker - Created by Mohd Yasir Iqbal Siddiqui</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,343 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- ✅ SEO Optimized -->
+  <title>AdSense Checker - Check Google AdSense Eligibility Instantly</title>
+  <meta name="description" content="AdSense Checker lets you quickly test if your domain is eligible for Google AdSense. Get instant results with confidence scoring and domain insights.">
+  <meta name="keywords" content="adsense checker, google adsense checker, adsense eligibility, adsense approval checker, adsense ban check, adsense tool, check if website eligible for adsense">
+  <meta name="author" content="Mohd Yasir Iqbal Siddiqui">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.adsensechecker.com/">
+
+  <!-- OG / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AdSense Checker - Check AdSense Eligibility">
+  <meta property="og:description" content="Check whether your website or domain is eligible for Google AdSense. Free, fast, and accurate results.">
+  <meta property="og:image" content="{% static 'images/adsense-preview.png' %}">
+  <meta property="og:url" content="https://www.adsensechecker.com/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AdSense Checker - Verify AdSense Eligibility">
+  <meta name="twitter:description" content="Instantly test if your site can run Google AdSense ads. Simple and accurate AdSense Checker tool.">
+  <meta name="twitter:image" content="{% static 'images/adsense-preview.png' %}">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AdSense Checker",
+    "url": "https://www.adsensechecker.com/",
+    "description": "Free tool to check your website's Google AdSense eligibility instantly.",
+    "applicationCategory": "Web Tool",
+    "creator": { "@type": "Person", "name": "Mohd Yasir Iqbal Siddiqui" }
+  }
+  </script>
+
+  <!-- Styles -->
+  <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background:#f7f9fc; margin:0; padding-top:70px; }
+    .hero { background: linear-gradient(135deg,#00205f,#0059ff); color:#fff; padding:3rem 0; }
+    .glass { background: rgba(255,255,255,0.08); border-radius:12px; padding:1rem; border:1px solid rgba(255,255,255,0.08); }
+    .result-box { max-width:480px; margin:0 auto; transition: all 0.3s ease; }
+    .result-box .badge { box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .godaddy-link { color: #0070c9; text-decoration: none; font-weight: 600; }
+    .godaddy-link:hover { text-decoration: underline; color: #004b8f; }
+
+    /* Navbar */
+    .main-header {
+      background: linear-gradient(135deg,#00205f,#0059ff);
+      color:white;
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:999;
+      box-shadow:0 2px 8px rgba(0,0,0,0.2);
+    }
+    .navbar-brand {
+      font-size:1.5rem;
+      font-weight:600;
+      letter-spacing:0.5px;
+      color:white !important;
+    }
+    .navbar-toggler {
+      border:none !important;
+      outline:none !important;
+      box-shadow:none !important;
+    }
+    .navbar-toggler:focus, .navbar-toggler:active {
+      border:none !important;
+      outline:none !important;
+      box-shadow:none !important;
+    }
+    .navbar-toggler-icon {
+      width: 25px;
+      height: 2px;
+      background-color: white;
+      position: relative;
+      transition: all 0.3s ease-in-out;
+    }
+    .navbar-toggler-icon::before,
+    .navbar-toggler-icon::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 25px;
+      height: 2px;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+    }
+    .navbar-toggler-icon::before {
+      top: -7px;
+    }
+    .navbar-toggler-icon::after {
+      top: 7px;
+    }
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+      background-color: transparent;
+    }
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+      transform: rotate(45deg);
+      top: 0;
+    }
+    .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+      transform: rotate(-45deg);
+      top: 0;
+    }
+    .navbar-nav .nav-link { color:white !important; font-weight:500; padding:0.5rem 1rem; }
+    .navbar-nav .nav-link:hover { text-decoration:underline; }
+
+    footer { background: linear-gradient(135deg,#00205f,#0059ff); color:white; padding:2rem 1rem; }
+    footer a { color:#ffda6b; text-decoration:none; font-weight:500; }
+    footer a:hover { text-decoration:underline; }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ Fixed Header with Minimal Hamburger Menu -->
+  <nav class="navbar navbar-expand-lg main-header">
+    <div class="container-fluid px-3">
+      <a class="navbar-brand mx-auto mx-lg-0" href="#">AdSense Checker</a>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mobileMenu">
+        <ul class="navbar-nav text-center mt-2 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Check Google AdSense Eligibility</h1>
+      <p class="lead">Instantly verify whether a domain is allowed to show Google AdSense ads.</p>
+
+      <div class="mt-4 glass mx-auto" style="max-width:720px;">
+        <div class="input-group input-group-lg">
+          <input id="domainInput" class="form-control border-0" placeholder="example.com or https://example.com" aria-label="domain">
+          <button id="checkBtn" class="btn btn-warning">Check</button>
+        </div>
+      </div>
+
+      <!-- Loader -->
+      <div id="loader" class="mt-4 d-none flex-column align-items-center">
+        <div class="spinner-border text-light" role="status"></div>
+        <div id="loadingText" class="mt-3 fs-5">Fetching domain data...</div>
+      </div>
+
+      <!-- Result Box -->
+      <div id="resultBox" class="result-box d-none mt-4 card p-3 shadow-sm"></div>
+    </div>
+  </header>
+
+  <!-- Hidden CSRF Form -->
+  <form id="csrfForm">{% csrf_token %}</form>
+
+  <main class="container my-5">
+    <div class="row">
+      <div class="col-md-8" id="about">
+        <h3 class="mb-3">About</h3>
+        <p class="text-muted">
+          AdSense Checker provides quick DNS and HTTP tests to estimate if a website is compliant 
+          with Google AdSense policies. Trusted by publishers worldwide.
+        </p>
+      </div>
+
+      <div class="col-md-4" id="contact">
+        <h5>Recent checks</h5>
+        <ul class="list-group">
+          {% for r in recent_checks %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <a href="#">{{ r.domain }}</a>
+              <span class="badge bg-primary rounded-pill">{{ r.status }}</span>
+            </li>
+          {% empty %}
+            <li class="list-group-item">No recent checks yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- ✅ Beautiful Gradient Footer -->
+  <footer class="text-center">
+    <p class="mb-2">🌐 The most reliable AdSense ban checker — fast, accurate, and trusted by publishers worldwide.</p>
+    <div>
+      <a href="about">About Us</a> | <a href="contact">Contact Us</a>
+    </div>
+    <hr class="my-3" style="border-color:rgba(255,255,255,0.3);">
+    <small>© 2025 AdSense Checker. All Rights Reserved.</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ✅ AJAX + Inline Error Display (unchanged) -->
+  <script>
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+          cookie = cookie.trim();
+          if (cookie.startsWith(name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    const csrftoken = getCookie('csrftoken');
+    const checkBtn = document.getElementById('checkBtn');
+    const loader = document.getElementById('loader');
+    const loadingText = document.getElementById('loadingText');
+    const resultBox = document.getElementById('resultBox');
+
+    const messages = [
+      "Fetching domain data...",
+      "Checking DNS records...",
+      "Analyzing AdSense policy compliance...",
+      "Scanning content accessibility...",
+      "Evaluating monetization eligibility...",
+      "Cross-verifying publisher guidelines...",
+      "Finalizing confidence score..."
+    ];
+
+    let msgIndex = 0, msgInterval;
+
+    function startLoader() {
+      loader.classList.remove("d-none");
+      msgIndex = 0;
+      loadingText.textContent = messages[msgIndex];
+      msgInterval = setInterval(() => {
+        msgIndex = (msgIndex + 1) % messages.length;
+        loadingText.textContent = messages[msgIndex];
+      }, 1200);
+    }
+
+    function stopLoader() {
+      clearInterval(msgInterval);
+      loader.classList.add("d-none");
+    }
+
+    async function checkDomain(domain) {
+      startLoader();
+      try {
+        const response = await fetch("/check/", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "X-CSRFToken": csrftoken
+          },
+          body: new URLSearchParams({ domain })
+        });
+
+        const data = await response.json();
+        stopLoader();
+
+        if (data.error) {
+          const encoded = encodeURIComponent(domain.replace(/https?:\/\//, '').replace('www.', '').split('/')[0]);
+          resultBox.innerHTML = `
+            <div class="alert alert-danger p-3 mb-0 text-start">
+              <strong>⚠️ ${data.error}</strong>
+              <br><br>
+              <a href="https://in.godaddy.com/domainsearch/find?checkAvail=1&domainToCheck=${encoded}" 
+                 target="_blank" class="godaddy-link">
+                 🔍 Check if <b>${encoded}</b> is available on GoDaddy
+              </a>
+            </div>
+          `;
+          resultBox.classList.remove("d-none");
+          return;
+        }
+
+        let badgeColor = "secondary", emoji = "⚙️";
+        if (data.status === "Eligible") { badgeColor = "success"; emoji = "✅"; }
+        else if (data.status === "Uncertain") { badgeColor = "warning"; emoji = "⚠️"; }
+        else if (data.status === "Banned") { badgeColor = "danger"; emoji = "❌"; }
+
+        let messageText = "";
+        if (data.status === "Eligible" || data.status === "Uncertain") {
+          messageText = `<p class="mt-3 text-success fw-semibold">✅ This domain is not banned or blocked by Google AdSense.</p>`;
+        }
+
+        resultBox.innerHTML = `
+          <div class="p-3 text-start">
+            <h3 class="fw-bold text-${badgeColor} mb-3">${emoji} ${data.domain}</h3>
+            <h5 class="mb-2"><span class="badge bg-${badgeColor} px-3 py-2 fs-6">${data.status}</span></h5>
+            <p class="mb-2 text-muted">${data.notes.replace(/HTTP status:[^|]+(\||$)/g, '')}</p>
+            <div class="mt-2">
+              <span class="fw-bold text-${badgeColor}">Confidence:</span>
+              <span class="fs-5 fw-semibold text-${badgeColor}">${data.confidence}%</span>
+            </div>
+            ${messageText}
+            <div class="mt-4 d-none">
+              <a href="/r/${encodeURIComponent(data.domain)}/" class="btn btn-outline-${badgeColor} btn-sm">
+                Share Result
+              </a>
+            </div>
+          </div>
+        `;
+        resultBox.classList.remove("d-none");
+
+      } catch (error) {
+        stopLoader();
+        resultBox.innerHTML = `
+          <div class="alert alert-danger p-3 mb-0">
+            ❌ Error checking domain: ${error.message}
+          </div>
+        `;
+        resultBox.classList.remove("d-none");
+      }
+    }
+
+    checkBtn.addEventListener("click", () => {
+      const domain = document.getElementById("domainInput").value.trim();
+      if (!domain) {
+        resultBox.innerHTML = `
+          <div class="alert alert-warning p-3 mb-0">
+            ⚠️ Please enter a domain or URL first.
+          </div>
+        `;
+        resultBox.classList.remove("d-none");
+        return;
+      }
+      checkDomain(domain);
+    });
+
+    document.getElementById("domainInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") checkBtn.click();
+    });
+  </script>
+</body>
+</html>
